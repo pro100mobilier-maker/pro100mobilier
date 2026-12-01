@@ -68,10 +68,10 @@ export const offer = [
 
 const logo = "/PRO100-Mobilier-Logo-Final"
 
-/** Final lockups. Horizontal is the header. The stacked white mark carries the tagline. */
+/** Final lockups. The header uses the stacked mark without the tagline. The footer carries the tagline. */
 export const logos = {
-  color: `${logo}/PRO100_orizontal_color.svg`,
-  white: `${logo}/PRO100_orizontal_alb.svg`,
+  color: `${logo}/PRO100_logo_fara-tagline_color.svg`,
+  white: `${logo}/PRO100_logo_fara-tagline_alb.svg`,
   fullWhite: `${logo}/PRO100_logo_alb.svg`,
   symbol: `${logo}/PRO100_semn_color.svg`,
   symbolWhite: `${logo}/PRO100_semn_alb.svg`,

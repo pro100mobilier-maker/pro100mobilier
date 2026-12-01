@@ -30,7 +30,7 @@ function navClass(solid: boolean, active: boolean) {
 
 /**
  * Header over photography until the page scrolls.
- * On a phone the full horizontal logo is shown first, then it eases into the sign.
+ * On a phone the stacked logo is shown first, then it eases into the sign.
  */
 export default function Navbar() {
   const pathname = usePathname()
@@ -125,17 +125,17 @@ export default function Navbar() {
         hidden && !menuOpen && "-translate-y-full",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-6">
-        <Link href="/" aria-label="Pro100 Mobilier, pagina principală" className="relative flex h-12 shrink-0 items-center md:h-14">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
+        <Link href="/" aria-label="Pro100 Mobilier, pagina principală" className="relative flex h-14 shrink-0 items-center md:h-16">
           <Image
             src={solid ? logos.color : logos.white}
             alt=""
-            width={220}
-            height={48}
+            width={242}
+            height={100}
             unoptimized
             priority
             className={cn(
-              "h-11 w-auto origin-left transition-all duration-300 md:h-12",
+              "h-14 w-auto origin-left transition-all duration-300 md:h-16",
               showSign && "pointer-events-none absolute left-0 scale-90 opacity-0 md:pointer-events-auto md:static md:scale-100 md:opacity-100",
             )}
           />
@@ -226,7 +226,7 @@ export default function Navbar() {
           ref={menuRef}
           id="meniu-mobil"
           aria-label="Mobil"
-          className="absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto bg-cream px-4 pb-8 pt-6 lg:hidden"
+          className="absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-5rem)] flex-col overflow-y-auto bg-cream px-4 pb-8 pt-6 lg:hidden"
         >
           <ul className="flex flex-col">
             {[
