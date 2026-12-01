@@ -1,0 +1,28 @@
+PRO100 MOBILIER – LOGO FINAL (K1 Rafturi fine, armonizat)
+=========================================================
+
+Cifra 1 este o bibliotecă îngustă cu rafturi și cărți, la aceeași înălțime cu „PRO” și cu cele două inele.
+„MOBILIER” este cu 20% mai lat decât în varianta anterioară.
+
+Fișiere (SVG vectorial + PNG transparent):
+   PRO100_logo_color / alb / negru               logo complet cu „Confort și calitate”
+   PRO100_logo_fara-tagline_color / alb / negru  logo complet fără tagline
+   PRO100_orizontal_color / alb / negru          pe un rând (antet site, laterală dubiță)
+   PRO100_semn_color / alb / negru               doar „100” pe raft (gravură, etichete)
+   PRO100_logo_pe-teracota / _pe-grafit          cu fundal inclus
+   PRO100_avatar_rotund / _patrat                imagine de profil Facebook / Instagram
+   PRO100_favicon_32 / 180 / 512px               iconiță site / telefon
+
+Variantele _alb sunt albe: în Explorer par goale, se văd pe fundal închis.
+Textul e transformat în contururi – nu e nevoie de font instalat.
+
+CULORI
+   Teracotă #B4552E (RGB 180 85 46)   Grafit #23201D (RGB 35 32 29)
+   Crem #F4EFE8   Greige #D9CFC2   Nuc #7A4E2D
+   CMYK exact: se stabilește cu tipografia, pe probă de culoare.
+FONT: DM Sans (Google Fonts, gratuit)
+
+REGULI: nu deformați / nu recolorați; spațiu liber în jur cel puțin cât litera „O”;
+logo complet minim 30 mm la tipar / 120 px pe ecran, sub atât folosiți semnul.
+Detaliile bibliotecii se văd de la ~60 mm în sus; mai mic, 1-ul se citește ca o cifră plină – e normal.
+Înainte de tipar mare, verificați numele la OSIM / cu un consilier în mărci.

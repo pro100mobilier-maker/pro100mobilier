@@ -1,0 +1,33 @@
+PRO100 MOBILIER – PACHET LOGO
+=============================
+
+01_logo-complet  – logo-ul întreg: PRO + 100 cu inele + raft + MOBILIER
+   _color                 pe fundal alb/deschis (varianta principală)
+   _color_cu-tagline      cu „Confort și calitate” (firmă, site, carte de vizită)
+   _negru / _alb          o singură culoare (gravură, autocolant, ștampilă, fundal foto)
+   _pe-teracota / _pe-grafit   cu fundal inclus (postări, prezentări)
+
+02_simbol-100    – doar semnul „100” pe raft (gravură pe mobilier, etichete, colțul pozelor)
+
+03_avatar        – imagine de profil Facebook/Instagram (rotund și pătrat) + favicon 32/180/512 px
+
+SVG = fișier vectorial pentru tipografie, firmă luminoasă, autocolant, laser (se mărește oricât).
+PNG = pentru web și social media (fundal transparent unde nu e specificat altfel).
+Textul este transformat în contururi – nu e nevoie de font instalat.
+
+CULORI
+   Teracotă  #B4552E   RGB 180 85 46    – semnul 100, raft, MOBILIER
+   Grafit    #23201D   RGB 35 32 29     – PRO, texte
+   Crem      #F4EFE8   RGB 244 239 232  – fundal
+   Greige    #D9CFC2   RGB 217 207 194  – logo pe fundal închis
+   Nuc       #7A4E2D   RGB 122 78 45    – accent
+   (Codurile CMYK exacte pentru tipar se stabilesc cu tipografia, pe proba de culoare.)
+
+FONT
+   DM Sans (gratuit, Google Fonts) – ExtraBold pentru titluri, Regular pentru texte.
+
+REGULI
+   - Nu deformați logo-ul (nu-l lățiți/îngustați), nu schimbați culorile între ele.
+   - Lăsați spațiu liber în jur cel puțin cât înălțimea literei „O”.
+   - Logo complet: minim 30 mm lățime la tipar / 120 px pe ecran. Sub atât folosiți simbolul 100.
+   - Înainte de tipar mare (firmă, dubiță): verificați numele la OSIM / cu un consilier în mărci.
