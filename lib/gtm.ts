@@ -1,7 +1,14 @@
 import { CONSENT_KEY, CONSENT_MAX_DAYS, CONSENT_VERSION } from "@/lib/consent-config"
+import { site } from "@/lib/site"
 
-/** Public container for pro100mobilier.ro. Conversion labels stay inside Tag Manager. */
+/** Public container for pro100mobilier.ro. Page views stay in Tag Manager. */
 export const GTM_ID = "GTM-MN2NFVXD"
+
+/** Google Ads account that owns the website-call conversion. */
+export const ADS_ID = "AW-18617516482"
+
+/** Event snippet for a call to the number printed on the site. */
+export const ADS_CALL_SEND_TO = "AW-18617516482/fKO7CJnXsMYdEMKDw61F"
 
 export type LeadMethod = "phone" | "whatsapp" | "email"
 
@@ -49,6 +56,20 @@ export const gtmConsentBootstrap = `(function(){
   gtag("set","ads_data_redaction",ads!=="granted");
   gtag("set","url_passthrough",true);
 })();`
+
+/**
+ * Queued after Consent Mode, then gtag.js is inserted.
+ * A script tag in the head would be hoisted above consent, so the download starts here instead.
+ * The base tag does not send its own page view; Tag Manager already records that.
+ * The call number is the one visitors see, so a click on that text can count.
+ */
+export const gtmCallConversion = `gtag("js",new Date());
+gtag("config",${JSON.stringify(ADS_ID)},{"send_page_view":false});
+gtag("config",${JSON.stringify(ADS_CALL_SEND_TO)},{"phone_conversion_number":${JSON.stringify(site.phoneDisplay)}});
+var adsTag=document.createElement("script");
+adsTag.async=true;
+adsTag.src="https://www.googletagmanager.com/gtag/js?id=${ADS_ID}";
+document.head.appendChild(adsTag);`
 
 /** Maps a banner choice onto the four Consent Mode signals Google Ads requires. */
 function consentParams(choice: GoogleConsentChoice) {

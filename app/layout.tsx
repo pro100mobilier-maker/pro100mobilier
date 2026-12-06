@@ -10,7 +10,7 @@ import { CookieBanner } from "@/components/site/cookie-banner"
 import { GoogleConsent } from "@/components/site/google-consent"
 import Footer from "@/components/footer"
 import Navbar from "@/components/navbar"
-import { GTM_ID, gtmConsentBootstrap } from "@/lib/gtm"
+import { GTM_ID, gtmCallConversion, gtmConsentBootstrap } from "@/lib/gtm"
 import { site } from "@/lib/site"
 
 /** Reading and interface face. Narrow, calm at small sizes, carries Romanian diacritics cleanly. */
@@ -73,6 +73,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Consent Mode before the container, so the first hit already knows the saved choice. */}
         <script id="gtm-consent" dangerouslySetInnerHTML={{ __html: gtmConsentBootstrap }} />
+        {/* Call conversion is queued while consent is already set. This script then starts gtag.js. */}
+        <script id="ads-call-conversion" dangerouslySetInnerHTML={{ __html: gtmCallConversion }} />
       </head>
       <body className={`${sans.variable} ${mono.variable} ${fraunces.variable} font-sans bg-cream text-grafit`}>
         {/* Loads after the page is interactive. The consent script above has already queued the default. */}
