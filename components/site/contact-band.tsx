@@ -1,4 +1,5 @@
 import { ContactActions } from "@/components/site/contact-actions"
+import { LeadLink } from "@/components/site/lead-link"
 import { Reveal } from "@/components/site/reveal"
 import { Shell } from "@/components/site/shell"
 import { SplitHeading } from "@/components/site/split-heading"
@@ -22,18 +23,19 @@ export function ContactBand() {
           <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:items-end">
             <div className="reveal-item md:col-span-7">
               <div className="reveal-rule h-px bg-cream/20" />
-              <a
+              <LeadLink
                 href={site.phoneHref}
+                method="phone"
                 className="group mt-6 inline-flex items-baseline gap-4 font-display text-[clamp(2.25rem,6vw,4.25rem)] font-[360] leading-none tracking-[-0.02em] tnum"
               >
                 <span className="u-link">{site.phoneDisplay}</span>
                 <span aria-hidden="true" className="text-teracota transition-transform duration-500 group-hover:translate-x-2">
                   →
                 </span>
-              </a>
-              <a href={site.emailHref} className="u-link mt-5 inline-block text-cream/70 hover:text-cream">
+              </LeadLink>
+              <LeadLink href={site.emailHref} method="email" className="u-link mt-5 inline-block text-cream/70 hover:text-cream">
                 {site.email}
-              </a>
+              </LeadLink>
             </div>
 
             <div className="reveal-item md:col-span-4 md:col-start-9">

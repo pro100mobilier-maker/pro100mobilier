@@ -1,46 +1,59 @@
 "use client"
 
+import { CONSENT_KEY, CONSENT_MAX_DAYS, CONSENT_VERSION } from "@/lib/consent-config"
+
 /**
  * Cookie consent, kept in the visitor's browser.
- * "necesare" are always on. "statistici" is off until the visitor turns it on.
- * Any future analytics script must check `hasConsent("statistici")` before it loads,
- * and listen for CONSENT_EVENT to react to a change.
+ * "necesare" are always on. Statistics and marketing stay off until the visitor turns them on.
+ * Tag Manager loads either way, with Consent Mode denied until the matching choice.
+ * Listen for CONSENT_EVENT to apply a save or a withdrawal.
  */
 
-export type ConsentCategory = "statistici"
+export type ConsentCategory = "statistici" | "marketing"
 
 export type Consent = {
   necesare: true
   statistici: boolean
+  /** Google Ads measurement. Separate from statistics, because it is a different purpose. */
+  marketing: boolean
   /** ISO date of the choice. A choice older than CONSENT_MAX_DAYS is asked again. */
   data: string
   versiune: number
 }
-
-const KEY = "pro100-consimtamant"
-const VERSION = 1
-const CONSENT_MAX_DAYS = 365
 
 export const CONSENT_EVENT = "pro100:consimtamant"
 export const OPEN_SETTINGS_EVENT = "pro100:setari-cookies"
 
 export function readConsent(): Consent | null {
   try {
-    const raw = window.localStorage.getItem(KEY)
+    const raw = window.localStorage.getItem(CONSENT_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as Consent
     const age = (Date.now() - new Date(parsed.data).getTime()) / 86_400_000
-    if (parsed.versiune !== VERSION || !(age < CONSENT_MAX_DAYS)) return null
-    return parsed
+    if (parsed.versiune !== CONSENT_VERSION || !(age < CONSENT_MAX_DAYS)) return null
+    return {
+      necesare: true,
+      statistici: parsed.statistici === true,
+      marketing: parsed.marketing === true,
+      data: parsed.data,
+      versiune: parsed.versiune,
+    }
   } catch {
     return null
   }
 }
 
-export function saveConsent(statistici: boolean): Consent {
-  const consent: Consent = { necesare: true, statistici, data: new Date().toISOString(), versiune: VERSION }
+/** Stores both optional categories. Either one can be withdrawn later from the same banner. */
+export function saveConsent(choice: { statistici: boolean; marketing: boolean }): Consent {
+  const consent: Consent = {
+    necesare: true,
+    statistici: choice.statistici,
+    marketing: choice.marketing,
+    data: new Date().toISOString(),
+    versiune: CONSENT_VERSION,
+  }
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(consent))
+    window.localStorage.setItem(CONSENT_KEY, JSON.stringify(consent))
   } catch {
     // Private mode or blocked storage: the choice holds for this visit only.
   }

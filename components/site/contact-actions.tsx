@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react"
 
+import { LeadLink } from "@/components/site/lead-link"
 import { site, whatsappHref } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -38,8 +39,9 @@ export function ContactActions({
 
   return (
     <div className={cn("flex flex-wrap gap-4", className)}>
-      <a
+      <LeadLink
         href={site.phoneHref}
+        method="phone"
         className={cn(
           control,
           sizing,
@@ -51,9 +53,10 @@ export function ContactActions({
       >
         <Phone className="h-4 w-4 transition-transform duration-500 group-hover/btn:-rotate-12" aria-hidden="true" />
         Sună
-      </a>
-      <a
+      </LeadLink>
+      <LeadLink
         href={whatsappHref}
+        method="whatsapp"
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
@@ -66,7 +69,7 @@ export function ContactActions({
       >
         <WhatsAppIcon />
         WhatsApp
-      </a>
+      </LeadLink>
     </div>
   )
 }
@@ -79,22 +82,24 @@ export function ContactBar() {
       className="fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <div className="grid grid-cols-2">
-        <a
+        <LeadLink
           href={site.phoneHref}
+          method="phone"
           className="inline-flex min-h-14 items-center justify-center gap-2 bg-teracota text-sm font-medium tracking-[0.06em] text-cream transition-colors active:bg-[#9c4826]"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           Sună
-        </a>
-        <a
+        </LeadLink>
+        <LeadLink
           href={whatsappHref}
+          method="whatsapp"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-14 items-center justify-center gap-2 border-t border-grafit/15 bg-cream text-sm font-medium tracking-[0.06em] text-grafit transition-colors active:bg-greige"
         >
           <WhatsAppIcon />
           WhatsApp
-        </a>
+        </LeadLink>
       </div>
     </nav>
   )

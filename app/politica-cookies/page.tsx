@@ -3,7 +3,9 @@ import type { ReactNode } from "react"
 
 import { CookieSettingsLink } from "@/components/site/cookie-banner"
 import { Eyebrow } from "@/components/site/eyebrow"
+import { LeadLink } from "@/components/site/lead-link"
 import { Shell } from "@/components/site/shell"
+import { GTM_ID } from "@/lib/gtm"
 import { company, site } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   description: "Ce cookie-uri folosește site-ul Pro100 Mobilier, de ce, și cum vă puteți schimba alegerea.",
 }
 
-const updated = "30 noiembrie 2026"
+const updated = "6 decembrie 2026"
 
 function Block({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
@@ -63,14 +65,22 @@ export default function PoliticaCookiesPage() {
                     <td className="py-3 pr-4">Păstrează alegerea făcută în fereastra de cookies.</td>
                     <td className="py-3">12 luni</td>
                   </tr>
-                  <tr className="align-top">
-                    <td className="t-caption py-3 pr-4 text-grafit">—</td>
+                  <tr className="border-b border-grafit/10 align-top">
+                    <td className="t-caption py-3 pr-4 text-grafit">_ga, _ga_*</td>
                     <td className="py-3 pr-4">Statistici</td>
                     <td className="py-3 pr-4">
-                      În prezent nu folosim instrumente de statistică. Dacă vom adăuga, se vor activa doar cu acordul
-                      dumneavoastră, iar lista de aici va fi actualizată.
+                      Măsoară paginile vizitate, prin Google Analytics, încărcat de Google Tag Manager. Se scriu doar după
+                      acordul pentru statistici.
                     </td>
-                    <td className="py-3">—</td>
+                    <td className="py-3">până la 2 ani</td>
+                  </tr>
+                  <tr className="align-top">
+                    <td className="t-caption py-3 pr-4 text-grafit">_gcl_au</td>
+                    <td className="py-3 pr-4">Marketing</td>
+                    <td className="py-3 pr-4">
+                      Leagă un click pe o reclamă Google de o acțiune pe site. Se scrie doar după acordul pentru marketing.
+                    </td>
+                    <td className="py-3">90 de zile</td>
                   </tr>
                 </tbody>
               </table>
@@ -80,7 +90,23 @@ export default function PoliticaCookiesPage() {
           <Block n="03" title="Servicii externe">
             <p>
               Butonul WhatsApp deschide aplicația sau site-ul WhatsApp. De acolo, se aplică politica WhatsApp. Pe acest site
-              nu încărcăm scripturi WhatsApp, Facebook sau Google.
+              nu încărcăm scripturi WhatsApp sau Facebook.
+            </p>
+            <p>
+              Încărcăm Google Tag Manager, containerul {GTM_ID}. Prin el pot rula Google Analytics și Google Ads.
+              Cookie-urile de statistică și de marketing se scriu doar după alegerea corespunzătoare. Înainte de acord,
+              Google poate primi un semnal fără cookie, ca reclamele să poată fi măsurate.
+            </p>
+            <p>
+              Politica Google:{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                className="u-link text-grafit"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                policies.google.com/privacy
+              </a>.
             </p>
           </Block>
 
@@ -97,8 +123,14 @@ export default function PoliticaCookiesPage() {
               {company.regCom}. Reprezentant: {company.representative}.
             </p>
             <p>
-              Pentru întrebări: <a href={site.emailHref} className="u-link text-grafit">{site.email}</a> sau{" "}
-              <a href={site.phoneHref} className="u-link text-grafit">{site.phoneDisplay}</a>.
+              Pentru întrebări:{" "}
+              <LeadLink href={site.emailHref} method="email" className="u-link text-grafit">
+                {site.email}
+              </LeadLink>{" "}
+              sau{" "}
+              <LeadLink href={site.phoneHref} method="phone" className="u-link text-grafit">
+                {site.phoneDisplay}
+              </LeadLink>.
             </p>
           </Block>
         </div>

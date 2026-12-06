@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { ContactActions } from "@/components/site/contact-actions"
+import { LeadLink } from "@/components/site/lead-link"
 import { Eyebrow } from "@/components/site/eyebrow"
 import { Reveal } from "@/components/site/reveal"
 import { Shell } from "@/components/site/shell"
@@ -28,12 +29,13 @@ export default function ContactPage() {
             <div className="reveal-item md:col-span-7">
               <div className="reveal-rule h-px bg-grafit/15" />
               <p className="t-eyebrow mt-6 text-grafit/45">Telefon și WhatsApp</p>
-              <a
+              <LeadLink
                 href={site.phoneHref}
+                method="phone"
                 className="group mt-3 inline-flex items-baseline gap-4 font-display text-[clamp(2.6rem,8vw,5.5rem)] font-[360] leading-none tracking-[-0.025em] tnum transition-colors hover:text-teracota"
               >
                 <span className="u-link">{site.phoneDisplay}</span>
-              </a>
+              </LeadLink>
               <ContactActions size="lg" className="mt-10" />
             </div>
 
@@ -42,9 +44,9 @@ export default function ContactPage() {
                 <div className="reveal-rule h-px bg-grafit/15" />
                 <dt className="t-eyebrow mt-6 text-grafit/45">Email</dt>
                 <dd className="mt-2">
-                  <a href={site.emailHref} className="u-link text-lg hover:text-teracota">
+                  <LeadLink href={site.emailHref} method="email" className="u-link text-lg hover:text-teracota">
                     {site.email}
-                  </a>
+                  </LeadLink>
                 </dd>
               </div>
               <div>

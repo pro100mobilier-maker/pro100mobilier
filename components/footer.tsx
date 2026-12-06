@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { CookieSettingsLink } from "@/components/site/cookie-banner"
+import { LeadLink } from "@/components/site/lead-link"
 import { Shell } from "@/components/site/shell"
 import { rooms } from "@/lib/media"
 import { company, logos, site } from "@/lib/site"
@@ -58,14 +59,14 @@ export default function Footer() {
             <h2 className="t-eyebrow text-greige/70">Fabrică</h2>
             <ul className="mt-5 space-y-3 text-sm text-cream/80">
               <li>
-                <a href={site.phoneHref} className="u-link tnum font-display text-2xl text-cream">
+                <LeadLink href={site.phoneHref} method="phone" className="u-link tnum font-display text-2xl text-cream">
                   {site.phoneDisplay}
-                </a>
+                </LeadLink>
               </li>
               <li>
-                <a href={site.emailHref} className="u-link hover:text-cream">
+                <LeadLink href={site.emailHref} method="email" className="u-link hover:text-cream">
                   {site.email}
-                </a>
+                </LeadLink>
               </li>
               <li>{site.location}</li>
             </ul>
